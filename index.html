@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Argumen Debat WSDC</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    /* =========================================
+       CSS Variables & Global Reset
+       ========================================= */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      --color-background-page: #f8fafc;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f1f5f9;
+      
+      --color-border-primary: #534AB7;
+      --color-border-secondary: #cbd5e1;
+      --color-border-tertiary: #e2e8f0;
+      
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #64748b;
+      
+      --border-radius-md: 8px;
+      --border-radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-background-page);
+      font-family: var(--font-sans);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       Layout Container
+       ========================================= */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    /* =========================================
+       Hero Section
+       ========================================= */
+    .hero {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-icon {
+      width: 48px;
+      height: 48px;
+      background: #EEEDFE;
+      border-radius: var(--border-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-icon i {
+      font-size: 24px;
+      color: #3C3489;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       Filter Buttons
+       ========================================= */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      border: 1px solid var(--color-border-secondary);
+      border-radius: 20px;
+      background: var(--color-background-primary);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, 
+    .filter-btn:hover {
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+      border-color: var(--color-border-primary);
+    }
+
+    .filter-btn.active {
+      font-weight: 600;
+      background: #EEEDFE;
+      color: #3C3489;
+      border-color: #3C3489;
+    }
+
+    /* =========================================
+       Categories & Accordion Grid
+       ========================================= */
+    .category {
+      margin-bottom: 1.5rem;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      margin-left: auto;
+      font-weight: 500;
+    }
+
+    .cat-chevron {
+      font-size: 14px;
+      color: var(--color-text-tertiary);
+      transition: transform 0.2s ease;
+    }
+
+    .cat-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================
+       Card Style
+       ========================================= */
+    .card {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--color-border-secondary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-expand {
+      font-size: 14px;
+      color: var(--color-text-tertiary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .card-expand.open {
+      transform: rotate(180deg);
+    }
+
+    .card-body {
+      padding: 0 16px 16px;
+      display: none;
+      animation: slideDown 0.2s ease-in-out;
+    }
+
+    .card-body.open {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    /* =========================================
+       Do's & Dont's Section
+       ========================================= */
+    .dos-donts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .do-box, 
+    .dont-box {
+      padding: 12px;
+      border-radius: var(--border-radius-md);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .do-box {
+      background: #EAF3DE;
+      color: #27500A;
+      border-left: 3px solid #639922;
+    }
+
+    .dont-box {
+      background: #FCEBEB;
+      color: #791F1F;
+      border-left: 3px solid #E24B4A;
+    }
+
+    .do-label, 
+    .dont-label {
+      font-weight: 600;
+      font-size: 11px;
+      margin-bottom: 4px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================
+       Tips Box
+       ========================================= */
+    .tip-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      border: 1px dashed var(--color-border-secondary);
+    }
+
+    .tip-row i {
+      font-size: 16px;
+      color: #534AB7;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .tip-text {
+      font-size: 12.5px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       Progress Section
+       ========================================= */
+    .progress-section {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      background: var(--color-background-primary);
+      border-radius: var(--border-radius-lg);
+      border: 1px solid var(--color-border-tertiary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .progress-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .progress-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prog-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prog-label {
+      font-size: 13px;
+      color: var(--color-text-primary);
+      width: 140px;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 8px;
+      background: var(--color-background-secondary);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--color-border-tertiary);
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+
+    .prog-num {
+      font-size: 12.5px;
+      color: var(--color-text-secondary);
+      width: 34px;
+      text-align: right;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       Interactive Button
+       ========================================= */
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1.5rem;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #534AB7;
+      border-radius: var(--border-radius-md);
+      background: #EEEDFE;
+      color: #3C3489;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .send-btn:hover {
+      background: #CECBF6;
+      transform: translateY(-1px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       Media Queries (Responsive Breakpoints)
+       ========================================= */
+    @media (max-width: 540px) {
+      .dos-donts {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .prog-label {
+        width: 110px;
+        font-size: 12px;
+      }
+      .container {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="sr-only" style="position:absolute;left:-9999px">Panduan menghindari kesalahan debat WSDC</h2>
+
+  <div class="hero">
+    <div class="hero-icon"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+    <div>
+      <div class="hero-title">Panduan Argumen Debat WSDC</div>
+      <div class="hero-sub">11 jebakan umum beserta strategi menghindarinya</div>
+    </div>
+  </div>
+
+  <div class="filter-row" id="filters">
+    <button class="filter-btn active" data-cat="all">Semua (11)</button>
+    <button class="filter-btn" data-cat="definisi">Definisi</button>
+    <button class="filter-btn" data-cat="peran">Peran pembicara</button>
+    <button class="filter-btn" data-cat="logika">Logika & bukti</button>
+    <button class="filter-btn" data-cat="responsivitas">Responsivitas</button>
+  </div>
+
+  <div id="cards-container"></div>
+
+  <div class="progress-section">
+    <div class="progress-title">Frekuensi kesalahan di kompetisi WSDC (perkiraan)</div>
+    <div class="progress-bars">
+      <div class="prog-item"><span class="prog-label">Shallow assertions</span><div class="prog-track"><div class="prog-fill" style="width:85%;background:#3C3489"></div></div><span class="prog-num">85%</span></div>
+      <div class="prog-item"><span class="prog-label">Abaikan argumen lawan</span><div class="prog-track"><div class="prog-fill" style="width:72%;background:#534AB7"></div></div><span class="prog-num">72%</span></div>
+      <div class="prog-item"><span class="prog-label">Argumen baru (SP3)</span><div class="prog-track"><div class="prog-fill" style="width:60%;background:#7F77DD"></div></div><span class="prog-num">60%</span></div>
+      <div class="prog-item"><span class="prog-label">Squirelling</span><div class="prog-track"><div class="prog-fill" style="width:45%;background:#AFA9EC"></div></div><span class="prog-num">45%</span></div>
+      <div class="prog-item"><span class="prog-label">Argumen paralel</span><div class="prog-track"><div class="prog-fill" style="width:40%;background:#CECBF6"></div></div><span class="prog-num">40%</span></div>
+    </div>
+  </div>
+
+  <button class="send-btn" onclick="sendPrompt('Latih saya mengidentifikasi shallow assertion dalam sebuah argumen debat dan cara memperkuatnya')">
+    <i class="ti ti-arrow-up-right" aria-hidden="true"></i> Latihan identifikasi kesalahan
+  </button>
+</div>
+
+<script>
+// Data asli dan fungsi JavaScript Anda dipertahankan sepenuhnya tanpa diubah logikanya
+const data=[
+  {cat:"definisi",color:"#534AB7",bg:"#EEEDFE",textColor:"#3C3489",label:"Definisi",title:"Squirelling",desc:"Mendistorsi mosi dengan definisi yang melanggar semangat aslinya. Misalnya, mosi 'larang perjudian' didefinisikan sebagai 'larang perilaku berisiko seperti narkoba' — lawan jadi kesulitan karena arena debat berubah total.",do:"Pastikan definisimu masih dalam batas wajar yang akan disetujui oleh pembaca rata-rata mosi tersebut.",dont:"Jangan pakai definisi untuk menghindar dari bagian mosi yang sulit kamu argumenkan.",tip:"Uji definisimu: 'Apakah orang awam yang membaca mosi ini akan setuju dengan batasan ini?' Kalau tidak, itu squirelling."},
+  {cat:"definisi",color:"#534AB7",bg:"#EEEDFE",textColor:"#3C3489",label:"Definisi",title:"Truisme & tautologi",desc:"Membuat definisi yang menjadikan mosi benar secara otomatis — tidak ada ruang tersisa untuk diperdebatkan lawan. Misalnya mendefinisikan 'kebijakan baik' sebagai 'kebijakan yang menguntungkan semua'.",do:"Buat definisi yang menyisakan ruang perdebatan nyata — kedua sisi harus bisa beradu argumen.",dont:"Jangan definisikan istilah kunci dengan kata-katanya sendiri atau dengan syarat tautologis.",tip:"Jika lawanmu tidak bisa membantah bahkan secara teoretis, definisimu hampir pasti tautologis."},
+  {cat:"definisi",color:"#534AB7",bg:"#EEEDFE",textColor:"#3C3489",label:"Definisi",title:"Place-setting & time-setting",desc:"Membatasi debat ke lokasi atau waktu spesifik yang tidak ada dalam mosi, padahal mosi bersifat global atau umum.",do:"Gunakan konteks spesifik hanya sebagai contoh ilustrasi, bukan sebagai pembatas arena debat.",dont:"Jangan deklarasikan bahwa debat 'hanya berlaku di negara berkembang' kecuali mosi memang menyebutkannya.",tip:"Contoh boleh spesifik, tapi kasus utamamu harus bisa berlaku secara universal."},
+  {cat:"definisi",color:"#534AB7",bg:"#EEEDFE",textColor:"#3C3489",label:"Definisi",title:"Definisi terlalu sempit",desc:"Menyempitkan mosi umum menjadi hanya satu kasus spesifik untuk menghindari pertarungan yang lebih luas dan menantang.",do:"Hadapi mosi secara penuh — kalau ada area yang sulit, akui dan argumenkan keseimbangannya.",dont:"Jangan 'bersembunyi' di sub-kasus yang paling mudah sementara mengabaikan cakupan asli mosi.",tip:"Lawan yang bagus akan langsung menyerang sempitnya definisimu — juri akan memberi kredit pada serangan itu."},
+  {cat:"peran",color:"#0F6E56",bg:"#E1F5EE",textColor:"#085041",label:"Peran",title:"Argumen baru di pembicara ketiga",desc:"Pembicara ketiga membawa argumen independen yang belum pernah disinggung sama sekali — materi ini tidak akan mendapat kredit dari juri dan justru membuang waktu berharga.",do:"Gunakan slot SP3 untuk memperkuat, memperluas, dan merespons — bukan memulai jalur argumen baru.",dont:"Jangan simpan 'senjata rahasia' untuk SP3 tanpa SP1 melakukan flagging terlebih dahulu.",tip:"SP3 yang kuat adalah yang bisa merangkum pertarungan secara tajam dan menjelaskan mengapa timnya menang di setiap clash."},
+  {cat:"peran",color:"#0F6E56",bg:"#E1F5EE",textColor:"#085041",label:"Peran",title:"Argumen baru di reply speech",desc:"Pidato balasan bukan arena untuk membawa senjata baru. Juri akan mengabaikan argumen atau respons baru yang disampaikan di sini.",do:"Gunakan reply speech untuk narasi besar: 'Inilah mengapa tim kami sudah memenangkan debat ini.'",dont:"Jangan coba 'last minute attack' atau membalas argumen lawan untuk pertama kalinya di sini.",tip:"Bayangkan reply speech sebagai iklan 4 menit untuk kemenangan timmu — ringkasan persuasif, bukan materi baru."},
+  {cat:"peran",color:"#0F6E56",bg:"#E1F5EE",textColor:"#085041",label:"Peran",title:"SP2 gagal berkembang",desc:"SP2 yang hanya mengulang poin SP1 tanpa ekstensi substansial — mekanisme baru, dampak baru, atau contoh analitis baru — dianggap gagal memenuhi perannya.",do:"SP2 harus membangun lapisan berikutnya dari kasus: lebih dalam, lebih luas, atau dari sudut pandang baru.",dont:"Jangan paraphrase SP1 dengan kata berbeda dan sebut itu 'extension'.",tip:"Tanya dirimu: 'Apa yang tim ini ketahui setelah SP2 yang belum mereka tahu setelah SP1?' Kalau jawabannya tidak banyak — ada masalah."},
+  {cat:"logika",color:"#993C1D",bg:"#FAECE7",textColor:"#712B13",label:"Logika",title:"Shallow assertions",desc:"Klaim tanpa mekanisme logis yang menjelaskan MENGAPA klaim itu benar. Ini adalah kesalahan paling umum di semua level kompetisi.",do:"Struktur PEEL: Point → Explain (mekanisme) → Evidence/Example → Link balik ke mosi.",dont:"Jangan berhenti di 'kebijakan ini akan meningkatkan ekonomi' tanpa menjelaskan via jalur apa dan bagaimana.",tip:"Jika kamu tidak bisa menjawab 'bagaimana tepatnya?', argumenmu belum selesai."},
+  {cat:"logika",color:"#993C1D",bg:"#FAECE7",textColor:"#712B13",label:"Logika",title:"Kontradiksi internal",desc:"Ketika dua bagian dari kasus timmu saling bertentangan — lawan akan mengeksploitasi ini dan juri akan meragukan seluruh kasusmu.",do:"Sebelum bertanding, uji setiap argumenmu terhadap argumen lain dari timmu. Cari ketegangan.",dont:"Jangan berargumen 'kebijakan X meningkatkan kebebasan individu' di SP1 lalu 'kebijakan X memperkuat kontrol negara' di SP2 tanpa reconciliasi eksplisit.",tip:"Designate satu orang di tim sebagai 'devil's advocate internal' yang tugasnya mencari kontradiksi sebelum debat."},
+  {cat:"logika",color:"#993C1D",bg:"#FAECE7",textColor:"#712B13",label:"Logika",title:"Penyalahgunaan fiat",desc:"Berargumen bahwa kebijakan tidak akan pernah lolos secara politis, alih-alih mendebat apakah kebijakan itu baik jika dijalankan.",do:"Asumsikan kebijakan dijalankan secara penuh (fiat). Debatlah konsekuensinya.",dont:"Jangan bilang 'ini tidak akan pernah disetujui parlemen' — itu bukan argumen substantif dalam mosi kebijakan.",tip:"Dalam mosi kebijakan, pertanyaannya adalah 'apakah ini baik?' bukan 'apakah ini mungkin?'"},
+  {cat:"responsivitas",color:"#185FA5",bg:"#E6F1FB",textColor:"#0C447C",label:"Responsivitas",title:"Mengabaikan argumen kunci lawan",desc:"Jika argumen lawan tidak direspons sama sekali, juri menganggapnya sebagai argumen yang berdiri tegak — dan ini saja bisa memenangkan babak bagi lawan.",do:"Identifikasi 1-2 argumen paling fatal dari lawan dan pastikan timmu merespons secara eksplisit.",dont:"Jangan sibuk membangun kasusmu sendiri sampai lupa bahwa ada kasus lawan yang harus diruntuhkan.",tip:"Di setiap POI dan speech: 'Apa yang paling merugikan tim kami jika dibiarkan berdiri?' Itu yang harus diserang pertama."}
+];
+
+const cats={all:"all",definisi:"definisi",peran:"peran",logika:"logika",responsivitas:"responsivitas"};
+let activeCat="all";
+let openCards={};
+
+function renderCards(){
+  const container=document.getElementById("cards-container");
+  container.innerHTML="";
+  const filtered=activeCat==="all"?data:data.filter(d=>d.cat===activeCat);
+  const groups={};
+  filtered.forEach(d=>{if(!groups[d.cat])groups[d.cat]=[];groups[d.cat].push(d)});
+  const catNames={definisi:"Definisi & Parameter",peran:"Peran Pembicara",logika:"Logika & Pembuktian",responsivitas:"Responsivitas & Strategi"};
+  const catColors={definisi:"#534AB7",peran:"#0F6E56",logika:"#993C1D",responsivitas:"#185FA5"};
+  Object.entries(groups).forEach(([cat,items])=>{
+    const sec=document.createElement("div");
+    sec.className="category";
+    const isOpen=openCards["cat_"+cat]!==false;
+    sec.innerHTML=`<div class="cat-header" onclick="toggleCat('${cat}')">
+      <div class="cat-dot" style="background:${catColors[cat]}"></div>
+      <span class="cat-label">${catNames[cat]||cat}</span>
+      <span class="cat-count">${items.length} poin</span>
+      <i class="ti ti-chevron-down cat-chevron${isOpen?" open":""}" id="cchev_${cat}" aria-hidden="true"></i>
+    </div>
+    <div class="cards-grid" id="cgroup_${cat}" style="${isOpen?"":"display:none"}">
+      ${items.map((d,i)=>{
+        const id=`card_${cat}_${i}`;
+        const cardOpen=openCards[id];
+        return`<div class="card" id="${id}">
+          <div class="card-header" onclick="toggleCard('${id}')">
+            <span class="card-badge" style="background:${d.bg};color:${d.textColor}">${d.label}</span>
+            <span class="card-title">${d.title}</span>
+            <i class="ti ti-chevron-down card-expand${cardOpen?" open":""}" id="chev_${id}" aria-hidden="true"></i>
+          </div>
+          <div class="card-body${cardOpen?" open":""}" id="body_${id}">
+            <p class="card-desc">${d.desc}</p>
+            <div class="dos-donts">
+              <div class="do-box"><span class="do-label">✓ Lakukan</span>${d.do}</div>
+              <div class="dont-box"><span class="dont-label">✗ Hindari</span>${d.dont}</div>
+            </div>
+            <div class="tip-row"><i class="ti ti-bulb" aria-hidden="true"></i><span class="tip-text"><strong>Tips praktis:</strong> ${d.tip}</span></div>
+          </div>
+        </div>`
+      }).join("")}
+    </div>`;
+    container.appendChild(sec);
+  });
+}
+
+function toggleCard(id){
+  openCards[id]=!openCards[id];
+  const body=document.getElementById("body_"+id);
+  const chev=document.getElementById("chev_"+id);
+  if(body){body.classList.toggle("open",openCards[id])}
+  if(chev){chev.classList.toggle("open",openCards[id])}
+}
+
+function toggleCat(cat){
+  openCards["cat_"+cat]=openCards["cat_"+cat]===false?true:false;
+  const grp=document.getElementById("cgroup_"+cat);
+  const chev=document.getElementById("cchev_"+cat);
+  if(grp){grp.style.display=openCards["cat_"+cat]===false?"none":""}
+  if(chev){chev.classList.toggle("open",openCards["cat_"+cat]!==false)}
+}
+
+document.getElementById("filters").addEventListener("click",function(e){
+  const btn=e.target.closest(".filter-btn");
+  if(!btn)return;
+  activeCat=btn.dataset.cat;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCards();
+});
+
+// Fallback jika fungsi sendPrompt dipanggil di lingkungan lokal luar aplikasi utama Anda
+function sendPrompt(msg){
+  console.log("Triggered sendPrompt with message: ", msg);
+  alert("Fungsi sendPrompt dipanggil. Pesan:\n" + msg);
+}
+
+renderCards();
+</script>
+</body>
+</html>
